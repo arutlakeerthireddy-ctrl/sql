@@ -70,5 +70,14 @@ select*from orders where productname in ('laptop','monitor','keyboard');
 select*from orders where orderid=1001 and price=55000.00;
 select*from orders where not orderid in (1001,1016,1019,1008);
 select*from orders where not orderid=1001 and not productname='mouse';
+select*from orders where customername like 's%a';
 
+select*from orders where customername not like 'a%' and customername not like 'k%';
 
+select*from orders where customername like '_a%';
+select*from orders where productname like 'm%' and price>5000;
+select*from orders where customername like 'r%' or customername like 's%' or customername like 'k%';
+select count(customername) from orders;
+select max(customername) from orders;
+select sum(customername) from orders;
+select count(*) from orders;
