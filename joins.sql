@@ -109,3 +109,53 @@ INSERT INTO enrollments (enrollment_id, student_id, course_id, enrollment_date, 
 (13, 11, 211, '2024-06-01', 'A'),
 (14, 12, 212, '2024-06-05', 'B+'),
 (15, 13, 213, '2024-06-08', NULL);
+
+
+select*from instructors;
+select*from students;
+select*from courses;
+select*from enrollments;
+
+/*list courses with instructor names*/
+
+select c.course_name,i.first_name,i.last_name from courses c join instructors i on c.instructor_id=i.instructor_id;
+
+/*list students with their grades*/
+select s.first_name,s.last_name,e.grade from students s join enrollments e on s.student_id=e.student_id;
+/*find courses taught by rahul sharma*/
+select c.course_name from courses c join instructors i on c.instructor_id=i.instructor_id where i.first_name='rahul' and i.last_name='sharma';
+/*list students with enrollment dates.*/
+select s.first_name,s.last_name ,e.enrollment_date from students s join enrollments e on s.student_id=e.student_id;
+/*list all students even if no enrollments*/
+select s.first_name,s.last_name from students s left join enrollments e on s.student_id=e.student_id;
+ 
+/*perform right join on the students display student first-name,last_name,grade*/
+select s.first_name,s.last_name,e.grade from enrollments e right join students s on s.student_id=e.student_id;
+
+/*find instructors not teaching using left join*/
+select i.*  from instructors i left join courses c on i.instructor_id=c.instructor_id where c.course_id is null;
+/*show student name ,course name,grade*/
+select s.first_name,s.last_name,c.course_name,e.grade from students s join enrollments e on s.student_id=e.student_id join courses c on e.course_id=c.course_id;
+/*show student name,course name,enrollment date.*/
+select s.first_name,s.last_name,c.course_name,e.enrollment_date from students s join enrollments e on s.student_id=e.student_id join courses c on c.course_id=e.course_id;
+/*find courses with student count more than 1*/
+select c.course_id,c.course_name,count(e.student_id) as total_students from courses c join enrollments e on c.course_id=e.course_id group by c.course_id,c.course_name having total_students>1;
+/*find students enroll in computer science courses.*/
+select s.student_id,s.first_name,s.last_name from students s join enrollments e on s.student_id=e.student_id join courses c on c.course_id=e.course_id join instructors i on i.instructor_id=c.instructor_id where i.department='computer science';
+/*find students not having gmail email*/
+select first_name,last_name from students  where email not like '%gmail%';
+/* show latest enrollments first*/
+select * from enrollments ORDER BY enrollment_date desc;
+/*display all the students and their enrollment details including students who have not enrolled in any course and enrollments*/
+select s.first_name,s.last_name,e.enrollment_date,e.course_id from students s left join enrollments e on s.student_id=e.student_id;
+select s.first_name,s.last_name,e.enrollment_date,e.course_id from students s right join enrollments e on s.student_id=e.student_id;
+select s.first_name,s.last_name,e.enrollment_date,e.course_id from students s left join enrollments e on s.student_id=e.student_id UNION select s.first_name,s.last_name,e.enrollment_date,e.course_id from students s right join enrollments e on s.student_id=e.student_id;
+
+select s.first_name,s.last_name,e.enrollment_date,e.course_id from students s left join enrollments e on s.student_id=e.student_id UNION all select s.first_name,s.last_name,e.enrollment_date,e.course_id from students s right join enrollments e on s.student_id=e.student_id;
+
+/*cross join*/
+select s.*,e.* from students s cross join enrollments e;
+/*naturaljoin*/
+select s.*,e.* from students s natural join enrollments e;
+select c.course_name,i.first_name,i.last_name from courses c natural join instructors i ;
+
