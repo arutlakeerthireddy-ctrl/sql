@@ -45,3 +45,39 @@ select ticket_code,movie_name,theatre from movie_tickets limit 5;
 select sum(price) as total_revenue from movie_tickets;
 /*Show ticket_code, movie_name and price of Tamil tickets that are Booked.*/
 select ticket_code,movie_name,price from movie_tickets where status='booked' and language='tamil';
+/*Show each theatre with its number of tickets (total_tickets). Highest count first, then theatre name.*/
+select theatre ,count(theatre) as total_tickets from movie_tickets group by theatre order by total_tickets desc,theatre ;
+/*Show each language with the total price collected (total_revenue). Highest revenue first.*/
+select language, sum(price) as total_revenue from movie_tickets group by language order by total_revenue desc;
+/* Show ticket_code, movie_name, price and status of tickets that are Booked and priced above 250.*/ 
+select ticket_code,movie_name,price,status from movie_tickets where status='booked' and price>250;
+/*Show ticket_code, movie_name and language of tickets that are in Hindi or in Kannada.*/
+select ticket_code,movie_name,language from movie_tickets where language in ('hindi','kannada');
+/*Show ticket_code, theatre and discount of PVR tickets that have no discount recorded.*/
+select ticket_code,theatre,discount from movie_tickets where discount is null and theatre='pvr';
+/*Show ticket_code and customer_name of tickets where the customer name ends with the letter a.*/
+select ticket_code,customer_name from movie_tickets where customer_name like '%a';
+/*Show ticket_code and customer_name of tickets where the customer name does not contain the letter a anywhere.*/
+select ticket_code,customer_name from movie_tickets where customer_name not like '%a%';
+/*Show every unique combination of language and theatre. Sort by language, then theatre.*/
+select LANGUAGE,theatre from movie_tickets GROUP BY language,theatre order by language,theatre;
+/*Show the 3 most expensive tickets (ticket_code, movie_name, price).*/
+select ticket_code,movie_name,price from movie_tickets ORDER BY price desc limit 3;
+/*Show each language with its average ticket price (avg_price). Sort by language. */
+select language,avg(price) as avg_price from movie_tickets group by language order by language;
+/*Show ticket_code, theatre and price of all tickets sorted by theatre (A to Z) and, within each theatre, by price high to low.*/
+select ticket_code,theatre,price from movie_tickets order by theatre,price desc;
+/*Show each status with the number of tickets in it (total). Highest count first.*/
+select status ,count(*) as total from movie_tickets group by status order by total desc;
+/*Show ticket_code, movie_name and show_date of tickets whose show_date is between 2026-12-23 and 2026-12-26 (both included). Sort by show_date, then ticket_code.*/
+select ticket_code,movie_name,show_date from movie_tickets where show_date between '2026-12-23' and '2026-12-26' order by show_date,ticket_code;
+/*Show ticket_code, status and price of tickets that are Booked or Used and priced below 250. */
+select ticket_code,status,price from movie_tickets where status in('booked','used') and price<250;
+/*For tickets that have a discount value, show ticket_code, price, discount and the amount to pay after discount as final_price.*/
+select ticket_code,price,discount,(price-discount) as final_price from movie_tickets where discount is not null;
+/*Show theatres that have more than 3 tickets, with the ticket count (total_tickets). Highest count first, then theatre name.*/
+select theatre ,count(ticket_id) as total_tickets from movie_tickets group by theatre having total_tickets>3 order by total_tickets desc,theatre;
+/*Show movies whose total price collected is more than 800 (movie_name, total_revenue). Highest first. */
+/*Show languages whose average ticket price is above 280 (language, avg_price). Highest first. */
+/*Consider only Booked tickets. For each theatre show the number of tickets (tickets_booked) and the total price (total_revenue). Highest revenue first. */
+/*For each language show the number of tickets (total_tickets) and the number of tickets that have a discount value stored (tickets_with_discount_value). Sort by language.*/
